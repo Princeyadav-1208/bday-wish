@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Fredoka',sans-serif;overflow-x:hidden;background:#1b0b3a;color:#fff}
+.page{display:none;min-height:100vh;position:relative}
+.page.on{display:block}
+.btn{font:700 1.3rem 'Fredoka',sans-serif;padding:14px 28px;border:0;border-radius:40px;color:#fff;cursor:pointer;background:linear-gradient(45deg,#ff2d95,#ff9500);box-shadow:0 6px 20px #0006;transition:.2s}
+.btn:hover{transform:scale(1.08)}
+/* page1 */
+#p1{height:200vh;background:linear-gradient(#2b0a5e,#6a1b9a 50%,#ff6f91)}
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.hero h1{font:clamp(3rem,13vw,9rem) 'Pacifico',cursive;line-height:1.1;background:linear-gradient(90deg,#ff0,#f0f,#0ff,#f90,#0f0,#ff0);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rb 4s linear infinite;filter:drop-shadow(0 4px 8px #0008);position:relative;z-index:2}
+@keyframes rb{to{background-position:300%}}
+.hint{position:absolute;bottom:20px;width:100%;text-align:center;animation:bob 1.2s infinite;z-index:2}
+@keyframes bob{50%{transform:translateY(10px)}}
+.go{height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;text-align:center;position:relative}
+.go h2{font:2.2rem 'Pacifico';z-index:2;position:relative}.go .btn{z-index:2;position:relative}
+/* balloons */
+.balloon{position:absolute;width:60px;height:76px;border-radius:50% 50% 48% 48%;cursor:default;animation:float var(--d) ease-in-out infinite alternate;z-index:1;box-shadow:inset -8px -8px 0 #0002}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:60px;background:#fff8}
+.balloon::before{content:"";position:absolute;left:50%;top:97%;margin-left:-5px;border:5px solid transparent;border-bottom-color:inherit}
+.click .balloon{cursor:pointer}
+@keyframes float{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-30px) rotate(6deg)}}
+.balloon.pop{animation:pop .3s forwards}
+@keyframes pop{to{transform:scale(1.8);opacity:0}}
+/* name modal */
+#modal{position:fixed;inset:0;background:#000d;z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;text-align:center;padding:20px}
+#modal input{font:1.5rem 'Fredoka';padding:12px 20px;border-radius:30px;border:3px solid #ff2d95;text-align:center;width:min(90%,340px)}
+#err{color:#ff8;min-height:1.4em}
+/* room */
+:root{--beat:.55s}
+#p2,#p3{height:100vh;overflow:hidden;background:#111}
+.stage{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.banner,.bd{position:absolute;top:12px;width:100%;text-align:center;font:clamp(1.4rem,5vw,2.6rem) 'Pacifico';color:#fff;text-shadow:2px 2px #d81b60;z-index:3;pointer-events:none}
+.tip{position:absolute;top:72px;width:100%;text-align:center;z-index:3;color:#fff;font-weight:700;text-shadow:1px 1px 3px #000;pointer-events:none;padding:0 10px}
+.act{position:absolute;bottom:4vh;width:100%;text-align:center;z-index:6;pointer-events:none}.act .btn{pointer-events:auto}
+/* cake zoom */
+#zoom{position:fixed;inset:0;z-index:60;background:radial-gradient(#ffe0ef,#ff80ab);display:none;align-items:center;justify-content:center;flex-direction:column;cursor:pointer}
+#zoom.on{display:flex;animation:zin .8s}
+@keyframes zin{from{transform:scale(.2);opacity:0}}
+.cake{position:relative;width:min(80vw,380px);height:300px;transition:.6s}
+.half{position:absolute;inset:0;transition:transform .8s}
+.half.r{clip-path:inset(0 0 0 50%)}.half.l{clip-path:inset(0 50% 0 0)}
+.cut .half.r{transform:translateX(40px) rotate(4deg)}.cut .half.l{transform:translateX(-40px) rotate(-4deg)}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 0 0}
+.t3{bottom:0;width:100%;height:110px;background:linear-gradient(#ff9ec4 0 30%,#8d4a2b 30%);border-radius:14px}
+.t2{bottom:110px;width:75%;height:90px;background:linear-gradient(#fff 0 30%,#f48fb1 30%)}
+.t1{bottom:200px;width:50%;height:70px;background:linear-gradient(#ffe082 0 30%,#ff7043 30%)}
+.can{position:absolute;bottom:270px;width:10px;height:34px;background:#4fc3f7;border-radius:3px}
+.can::before{content:"🔥";position:absolute;top:-24px;left:-6px;font-size:1.4rem}
+.knife{position:absolute;top:-60px;left:50%;font-size:4rem;transition:top .5s;z-index:5;transform:translateX(-50%) rotate(180deg)}
+.cut .knife{top:80px}
+#zt{font:2rem 'Pacifico';margin-top:20px;text-align:center;padding:0 10px}
+.kid{width:100%;height:auto;display:block;overflow:visible}
+.hd{transform-origin:50px 70px}.aL{transform-origin:32px 82px}.aR{transform-origin:68px 82px}
+.lL{transform-origin:44px 120px}.lR{transform-origin:56px 120px}.bdy{transform-origin:50px 125px}
+.aL,.aR{transition:transform .6s}
+.cardname{display:table;margin:0 auto 4px!important;font:700 .75rem 'Fredoka';background:#fff;color:#d81b60;border-radius:8px;padding:1px 6px;margin-bottom:2px}
+.walk .lL{animation:wl .45s ease-in-out infinite alternate}.walk .lR{animation:wl .45s ease-in-out infinite alternate-reverse}
+.walk .bdy{animation:bb .22s ease-in-out infinite alternate}
+@keyframes wl{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+@keyframes bb{to{transform:translateY(-3px)}}
+.dancing .bdy{animation:sw calc(var(--beat)*2) ease-in-out infinite alternate;animation-delay:var(--dl)}
+.dancing .hd{animation:hb var(--beat) ease-in-out infinite alternate}
+.dancing .lL{animation:lg var(--beat) ease-in-out infinite alternate}
+.dancing .lR{animation:lg var(--beat) ease-in-out infinite alternate-reverse}
+.dancing .m0 .aL{animation:upL var(--beat) ease-in-out infinite alternate}
+.dancing .m0 .aR{animation:upR var(--beat) ease-in-out infinite alternate-reverse}
+.dancing .m1 .aR{animation:wave calc(var(--beat)/2) ease-in-out infinite alternate}
+.dancing .m1 .aL{animation:none;transform:rotate(35deg)}
+.dancing .m2 .aL,.dancing .m2 .aR{animation:swg calc(var(--beat)*2) ease-in-out infinite alternate}
+.dancing .m3 .aL{animation:shk calc(var(--beat)/2) ease-in-out infinite alternate}
+.dancing .m3 .aR{animation:shk calc(var(--beat)/2) ease-in-out infinite alternate-reverse}
+@keyframes hop{to{transform:translateY(-12px)}}
+@keyframes sw{from{transform:translateX(-9px) rotate(-6deg)}to{transform:translateX(9px) rotate(6deg)}}
+@keyframes hb{from{transform:rotate(-9deg)}to{transform:rotate(9deg) translateY(2px)}}
+@keyframes lg{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+@keyframes upL{from{transform:rotate(25deg)}to{transform:rotate(165deg)}}
+@keyframes upR{from{transform:rotate(-25deg)}to{transform:rotate(-165deg)}}
+@keyframes wave{from{transform:rotate(-125deg)}to{transform:rotate(-170deg)}}
+@keyframes swg{from{transform:rotate(-45deg)}to{transform:rotate(45deg)}}
+@keyframes shk{from{transform:rotate(55deg)}to{transform:rotate(80deg)}}
+
+.f{position:absolute;left:0;top:0;overflow:hidden;transition:filter .6s}
+.wl{width:1600px;height:560px;margin:-280px 0 0 -800px;border-bottom:36px solid rgba(255,255,255,.85);box-sizing:border-box}
+.fl{width:1600px;height:1600px;margin:-800px 0 0 -800px}
+.wood{background:repeating-linear-gradient(90deg,#b0743f 0 150px,#8d5a3b 150px 154px)}
+.wood::after{content:"";position:absolute;left:50%;top:50%;width:760px;height:760px;margin:-380px;border-radius:50%;background:radial-gradient(#ffd54f 0 16%,#e53935 16% 38%,#ffd54f 38% 54%,#3949ab 54%)}
+.tiles{background:repeating-conic-gradient(#fafafa 0 25%,#263238 0 50%) 0 0/200px 200px}
+.bunt{position:absolute;top:0;left:0;right:0;font-size:46px;white-space:nowrap;overflow:hidden;line-height:60px}
+.bn{position:absolute;top:130px;width:100%;text-align:center;font:110px/1.1 Pacifico,cursive;color:#fff;text-shadow:4px 4px #d81b60}.bn b{color:#ffeb3b}
+.win{position:absolute;top:110px;width:280px;height:320px;background:linear-gradient(#81d4fa,#e1f5fe);border:16px solid #fff;box-shadow:inset 0 0 0 5px #90a4ae}
+.door{position:absolute;top:140px;left:640px;width:260px;height:360px;background:#6d4c41;border:12px solid #4e342e;border-radius:12px 12px 0 0}
+.neon{position:absolute;top:150px;width:100%;text-align:center;font:100px/1 Pacifico,cursive;color:#fff;text-shadow:0 0 20px #f0f,0 0 50px #f0f}
+.pos{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.mv{transition:transform 5.5s linear}
+.bb{position:absolute;left:0;top:0;transform-origin:50% 100%;transform:rotateY(calc(var(--ry,0deg)*-1)) rotateX(var(--rx,0deg))}
+.sh{position:absolute;left:-60px;top:-27px;width:120px;height:54px;border-radius:50%;background:radial-gradient(#000b,#0000 70%);transform:rotateX(90deg)}
+.k{width:100%;height:100%}
+.bb .balloon{position:relative;left:auto;top:auto;margin:0 auto;cursor:pointer;width:70px;height:88px}
+.kw{position:absolute;bottom:0;width:110px}.kw.a{left:0}.kw.b{right:0}
+.kw.a.hold .aR{transform:rotate(-58deg)}.kw.b.hold .aL{transform:rotate(58deg)}
+.tr{position:absolute;left:125px;width:210px;top:0;bottom:0}
+.cakeb{position:absolute;left:0;right:0;bottom:64px;text-align:center;font-size:4.5rem;line-height:1}
+.deck{position:absolute;left:6px;right:6px;bottom:52px;height:12px;background:linear-gradient(#eceff1,#90a4ae);border-radius:4px}
+.deck::after{content:"";position:absolute;left:16px;right:16px;top:12px;height:34px;border:3px solid #78909c;border-top:0;border-bottom:0}
+.hnd{position:absolute;bottom:52px;width:5px;height:44px;background:#78909c;border-radius:3px}
+.wh{position:absolute;bottom:0;width:30px;height:30px;border-radius:50%;background:conic-gradient(#cfd8dc 0 12%,#37474f 0 50%,#cfd8dc 0 62%,#37474f 0);border:4px solid #546e7a}
+.walk .wh{animation:rl .5s linear infinite}@keyframes rl{to{transform:rotate(360deg)}}
+.dancing .k{animation:hop var(--beat) ease-in-out infinite alternate,lit calc(var(--beat)*8) linear infinite;animation-delay:var(--dl),0s}
+@keyframes lit{from{filter:brightness(.85) sepia(.3) saturate(2) hue-rotate(0)}to{filter:brightness(.85) sepia(.3) saturate(2) hue-rotate(360deg)}}
+.dark .f{filter:brightness(.1)}.dark .k{filter:brightness(.45)}
+.beam{width:100%;height:100%;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(var(--c),#0000);opacity:0;transform-origin:50% 0;transition:opacity .5s}
+.disco .beam{opacity:.55;animation:swing calc(var(--beat)*4) ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+.disco .tiles{filter:brightness(.9);animation:ft calc(var(--beat)*2) steps(1) infinite}
+@keyframes ft{0%{background:repeating-conic-gradient(#ff2d95 0 25%,#00e5ff 0 50%) 0 0/200px 200px}50%{background:repeating-conic-gradient(#ffd600 0 25%,#d500f9 0 50%) 0 0/200px 200px}}
+.dball{font-size:90px;text-align:center;filter:drop-shadow(0 0 20px #fff)}
+.disco .dball{animation:spinb 3s linear infinite}
+@keyframes spinb{to{transform:rotateY(360deg)}}
+#fl{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;background:radial-gradient(circle at 15% 25%,#f0f9,#0000 45%),radial-gradient(circle at 85% 70%,#0ff9,#0000 45%),radial-gradient(circle at 50% 100%,#ff09,#0000 40%);mix-blend-mode:screen;transition:opacity .5s}
+.on-disco #fl{opacity:.6;animation:fh calc(var(--beat)*2) steps(2) infinite}
+@keyframes fh{50%{filter:hue-rotate(150deg)}}
+.stp{display:flex;flex-direction:column;gap:16px;align-items:center;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#lnk{font:1rem 'Fredoka',sans-serif;padding:10px 14px;border-radius:14px;border:3px solid #76ff03;width:min(92%,520px);text-align:center}
+#msg{display:none;position:fixed;top:110px;left:50%;transform:translateX(-50%);max-width:90%;background:#000c;color:#ffe082;padding:10px 16px;border-radius:14px;z-index:70;text-align:center;font-weight:700}
+</style></head><body>
+
+<!-- PAGE 1 -->
+<section class="page on" id="p1">
+  <div class="hero"><h1>Happy<br>Birthday!</h1><div class="hint">⬇ Scroll down ⬇</div></div>
+  <div class="go"><h2>Party shuru karte hain! 🎈</h2><button class="btn" id="toParty">🏠 Move to Party House</button></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+  <div class="stage" id="st2"><div class="world" id="w2"></div></div>
+  <div class="banner" id="banner"></div><div class="tip" id="tip"></div><div class="act" id="act"></div>
+</section>
+<div id="modal"><div id="s1" class="stp">
+  <h2 style="font:2.2rem 'Pacifico'">🎉 Party House 🎉</h2>
+  <p>Birthday wale ka naam likho:</p>
+  <input id="nm" placeholder="Naam yahan likho" maxlength="20" autocomplete="off">
+  <div id="err"></div>
+  <button class="btn" id="enter">Link Banao 🔗</button></div>
+  <div id="s2" class="stp" style="display:none">
+    <h2 style="font:2rem 'Pacifico'">✅ Link taiyar hai!</h2>
+    <p>Ye link kisi ko bhi bhejo. Link kholte hi party seedhi khulegi, naam dobara nahi puchega.</p>
+    <input id="lnk" readonly>
+    <div class="row"><button class="btn" id="cp">📋 Copy Link</button><button class="btn" id="wa">💬 WhatsApp</button></div>
+    <button class="btn" id="go">▶ Party Shuru Karo</button>
+    <div id="fn" style="max-width:420px;font-size:.9rem;color:#ffe082"></div>
+  </div>
+</div>
+
+<!-- CAKE ZOOM -->
+<div id="zoom">
+  <div class="cake" id="cake">
+    <div class="half l"><div class="tier t3"></div><div class="tier t2"></div><div class="tier t1"></div><div class="can" style="left:35%"></div><div class="can" style="left:50%"></div></div>
+    <div class="half r"><div class="tier t3"></div><div class="tier t2"></div><div class="tier t1"></div><div class="can" style="left:35%"></div><div class="can" style="left:50%"></div></div>
+    <div class="knife">🔪</div>
+  </div>
+  <div id="zt">Cake pe tap karo! 👆</div>
+</div>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+  <div class="stage" id="st3"><div class="world" id="w3"></div></div>
+  <div class="bd" id="bd"></div><div class="tip"></div>
+  <div class="act"><button class="btn" id="musicBtn">🎵 Play Music</button></div>
+</section><div id="fl"></div><div id="msg"></div>
+
+<script>
+/* ====== APNI AUDIO FILES YAHAN DAALO (index.html ke saath same folder me) ======
+   Khali chhodoge to built-in sounds chalenge. */
+const CONFIG={
+  song:"music/happy-birthday.mp3",   // cake cut hone par chalega
+  playlist:[                         // dance ke gaane, ek ke baad ek chalenge (phir wapas pehle se)
+    "music/dance1.mp3",              // Lehanga me meter
+    "music/dance2.mp3",              // Saket hota raja ji
+    "music/dance3.mp3"               // Sorry Sorry
+  ],
+  bpms:[98,106,121],                 // har gaane ki speed (andaza); nachna beat se match na lage to badlo
+  bpm:110,
+  sounds:["sounds/s1.mp3","sounds/s2.mp3","sounds/s3.mp3","sounds/s4.mp3"] // balloon sounds (4 gaane, balloons me barabar batte hain)
+};
+const $=id=>document.getElementById(id);
+let NAME="",AC;
+const ctx=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));$(id).classList.add('on');scrollTo(0,0)}
+const COL=["#ff2d95","#ffd600","#00e5ff","#76ff03","#ff6d00","#d500f9","#2979ff"];
+function balloons(el,n,sound){
+  for(let i=0;i<n;i++){
+    const b=document.createElement('div');b.className='balloon';
+    const c=COL[i%COL.length];b.style.background=c;b.style.borderBottomColor=c;
+    b.style.left=(Math.random()*92)+'%';b.style.top=(Math.random()*85)+'%';
+    b.style.setProperty('--d',(2+Math.random()*3)+'s');
+    if(sound)b.onclick=()=>{b.classList.add('pop');playSound(i%7);setTimeout(()=>{b.classList.remove('pop')},350)};
+    el.appendChild(b);
+  }
+}
+balloons($('p1'),0);
+// intro balloons around title + near button
+(function(){const h=document.querySelector('.hero'),g=document.querySelector('.go');balloons(h,14);balloons(g,10);h.style.position='relative'})();
+
+/* ---- synth sounds (fallback) ---- */
+function tone(f,t0,d,type='sine',v=.3,f2){const a=ctx(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+d)}
+function synth(i){const t=ctx().currentTime;
+  [()=>tone(150,t,.5,'sine',.6,40), // boom
+   ()=>{tone(300,t,.15,'square');tone(200,t+.15,.25,'square')}, // bruh-ish
+   ()=>tone(900,t,.4,'sawtooth',.2,100), // laser
+   ()=>{tone(400,t,.1,'triangle');tone(600,t+.1,.1,'triangle');tone(800,t+.2,.2,'triangle')}, // boing up
+   ()=>tone(120,t,.6,'sawtooth',.3,350), // horn
+   ()=>{for(let k=0;k<5;k++)tone(500+k*120,t+k*.06,.1,'square',.2)}, // arcade
+   ()=>{tone(1200,t,.08,'sine',.5);tone(300,t+.05,.3,'sine',.4,60)} // pop
+  ][i]()}
+function playSound(i){const L=CONFIG.sounds.filter(Boolean);
+  if(L.length){new Audio(L[i%L.length]).play().catch(()=>synth(i%7))}else synth(i%7)}
+
+/* ---- Page 1 -> 2 ---- */
+const QN=(new URLSearchParams(location.search).get('name')||'').trim().slice(0,20);
+$('toParty').onclick=()=>{ctx().resume();show('p2');buildParty();
+  if(QN){NAME=QN;startParty()}                       // link se aaye -> naam nahi puchega
+  else{$('modal').style.display='flex';$('nm').focus()}};
+function enterParty(){
+  const v=$('nm').value.trim().slice(0,20);
+  if(!v){$('err').textContent='⚠️ Naam likhe bina aage nahi ja sakte!';$('nm').focus();return}
+  NAME=v;
+  const u=location.href.split('#')[0].split('?')[0]+'?name='+encodeURIComponent(NAME);
+  $('lnk').value=u;$('s1').style.display='none';$('s2').style.display='flex';
+  $('fn').textContent=location.protocol==='file:'?'ℹ️ Abhi website aapke computer par khuli hai, isliye ye link dusron ke phone par tabhi chalega jab website Netlify par live ho.':'';
+}
+function startParty(){
+  $('modal').style.display='none';
+  $('banner').textContent='🎂 Happy Birthday '+NAME+' 🎂';
+  $('bd').textContent='Happy Birthday '+NAME+' 🥳';
+  $('wn').textContent=NAME;
+  bringCake();
+  setTimeout(()=>{$('act').innerHTML='<button class="btn" id="cutBtn">🔪 Cut the Cake</button>';
+    $('cutBtn').onclick=openCake;$('tip').textContent='🎈 Balloons pe click karo • 👆 Drag karke 360° ghumao'},6400);
+}
+$('go').onclick=startParty;
+$('cp').onclick=async()=>{const u=$('lnk').value;
+  try{await navigator.clipboard.writeText(u)}catch(e){$('lnk').select();document.execCommand('copy')}
+  $('cp').textContent='✅ Copy ho gaya!';setTimeout(()=>$('cp').textContent='📋 Copy Link',2000)};
+$('wa').onclick=()=>open('https://wa.me/?text='+encodeURIComponent('🎂 '+NAME+' ke liye birthday surprise! 🎉 Link kholo 👉 '+$('lnk').value));
+$('enter').onclick=enterParty;
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')enterParty()});
+
+/* ---- cake ---- */
+let taps=0,songTimer;
+function openCake(){taps=0;$('cake').classList.remove('cut');$('zt').textContent='Cake pe tap karo! 👆';$('zoom').classList.add('on')}
+const N={C:261.6,D:293.7,E:329.6,F:349.2,G:392,A:440,B:493.9,c:523.3,d:587.3,e:659.3,f:698.5,g:784};
+function song(){
+  const lines=[
+   ["Happy birthday to you",1],["Happy birthday to you",1],["Happy birthday dear "+NAME,1],["Happy birthday to you",1]];
+  if(CONFIG.song){const a=new Audio(CONFIG.song);a.play().catch(()=>melody());return 14000}
+  return melody();
+}
+function melody(){
+  const lines=[["Happy birthday to you",1],["Happy birthday to you",1],["Happy birthday dear "+NAME,1],["Happy birthday to you",1]];
+  const m="G.25 G.25 A1 G1 c1 B2 G.25 G.25 A1 G1 d1 c2 G.25 G.25 g1 e1 c1 B1 A1 f.25 f.25 e1 c1 d1 c2".split(' ');
+  // simpler notes: [note,beats]
+  const seq=[["G",.75],["G",.25],["A",1],["G",1],["c",1],["B",2],["G",.75],["G",.25],["A",1],["G",1],["d",1],["c",2],["G",.75],["G",.25],["g",1],["e",1],["c",1],["B",1],["A",1.5],["f",.75],["f",.25],["e",1],["c",1],["d",1],["c",2]];
+  let t=ctx().currentTime+.1;const bt=.5;
+  seq.forEach(([n,b])=>{tone(N[n],t,b*bt*.95,'triangle',.35);t+=b*bt});
+  if('speechSynthesis' in window){speechSynthesis.cancel();
+    let k=0;const say=()=>{if(k>=lines.length)return;const u=new SpeechSynthesisUtterance(lines[k++][0]);u.rate=.75;u.pitch=1.3;u.onend=say;speechSynthesis.speak(u)};say()}
+  return t*1000-ctx().currentTime*1000+500;
+}
+$('zoom').onclick=()=>{
+  if(taps>=3)return;taps++;
+  if(taps<3){$('zt').textContent='Aur ek baar tap! ('+taps+'/3)';return}
+  $('cake').classList.add('cut');
+  $('zt').textContent='🎶 Happy Birthday to you, '+NAME+'! 🎶';
+  const d=song();
+  setTimeout(()=>{$('zoom').classList.remove('on');$('ce').textContent='🍰';
+    $('act').innerHTML='<button class="btn" id="danceBtn">💃 Start Dance</button>';
+    $('danceBtn').onclick=startDance;$('tip').textContent='Cake kat gaya! 🎉 Balloons phodte raho 🎈'},Math.min(d,15000));
+};
+
+/* ---- dance ---- */
+function kid(o,cls=''){const{s,h,t,p,sh,g}=o;
+const leg=(x,c)=>`<g class="${c}"><rect x="${x-6}" y="116" width="12" height="62" rx="6" fill="${p}"/><ellipse cx="${x}" cy="181" rx="13" ry="7" fill="${sh}"/><ellipse cx="${x}" cy="184" rx="13" ry="3" fill="#fff"/></g>`;
+const arm=(x,c)=>`<g class="${c}"><rect x="${x-5.5}" y="78" width="11" height="42" rx="5.5" fill="${t}"/><circle cx="${x}" cy="122" r="6" fill="${s}"/></g>`;
+return `<svg class="kid ${cls}" viewBox="0 0 100 188">${leg(44,'lL')}${leg(56,'lR')}<g class="bdy">
+${g?`<path d="M32 108H68L80 146H20Z" fill="${p}"/>`:''}
+<rect x="33" y="76" width="34" height="46" rx="10" fill="${t}"/>
+${g?'':'<rect x="43" y="80" width="14" height="38" rx="3" fill="#7b6f66"/><path d="M42 78V120M58 78V120" stroke="#fff" stroke-width="1.5"/>'}
+${arm(31.5,'aL')}${arm(68.5,'aR')}
+<g class="hd">${g?`<path d="M24 50C19 84 28 92 36 90H64C72 92 81 84 76 50Z" fill="${h}"/>`:''}
+<circle cx="27" cy="52" r="5" fill="${s}"/><circle cx="73" cy="52" r="5" fill="${s}"/>
+<circle cx="50" cy="48" r="23" fill="${s}"/>
+<path d="M27 48C21 24 40 14 52 21C68 15 81 28 73 48C70 38 62 32 50 33C38 33 31 38 27 48Z" fill="${h}"/>
+${g?`<circle cx="66" cy="26" r="6" fill="#e91e63"/>`:`<ellipse cx="38" cy="22" rx="10" ry="6" fill="${h}" transform="rotate(-25 38 22)"/>`}
+<ellipse cx="42" cy="51" rx="5.5" ry="6.5" fill="#fff"/><ellipse cx="58" cy="51" rx="5.5" ry="6.5" fill="#fff"/>
+<circle cx="42.5" cy="52" r="3.8" fill="#6d3b1f"/><circle cx="58.5" cy="52" r="3.8" fill="#6d3b1f"/>
+<circle cx="43.8" cy="50.5" r="1.2" fill="#fff"/><circle cx="59.8" cy="50.5" r="1.2" fill="#fff"/>
+<path d="M36 41Q42 38 47 41M53 41Q58 38 64 41" stroke="${h}" stroke-width="2" fill="none"/>
+<circle cx="36" cy="60" r="4" fill="#ff8a80" opacity=".4"/><circle cx="64" cy="60" r="4" fill="#ff8a80" opacity=".4"/>
+<path d="M43 61Q50 68 57 61" stroke="#a0522d" stroke-width="2" fill="none" stroke-linecap="round"/></g></g></svg>`}
+const BOYS=[{s:'#f5c9a6',h:'#8b4a1f',t:'#d84315',p:'#78909c',sh:'#c0502d'},{s:'#e0a97c',h:'#2b1b12',t:'#1e88e5',p:'#37474f',sh:'#fff'},{s:'#f1c27d',h:'#c9822b',t:'#43a047',p:'#5d4037',sh:'#212121'},{s:'#d79a6c',h:'#111',t:'#fbc02d',p:'#3949ab',sh:'#e53935'}];
+const GIRLS=[{g:1,s:'#f5c9a6',h:'#5d3a1a',t:'#e91e63',p:'#7e57c2',sh:'#fff'},{g:1,s:'#e0a97c',h:'#1b1b1b',t:'#00acc1',p:'#ff7043',sh:'#e91e63'},{g:1,s:'#f1c27d',h:'#e0a030',t:'#8e24aa',p:'#26a69a',sh:'#fff'},{g:1,s:'#d79a6c',h:'#3e2723',t:'#ff9800',p:'#ec407a',sh:'#fff'}];
+const HALF=800,WH=560,CD=650;
+const bb=(w,h,html,top)=>`<div class="bb" style="width:${w}px;height:${h}px;margin:${top?0:-h}px 0 0 -${w/2}px${top?';transform-origin:50% 0':''}">${html}</div>`;
+const pos=(x,y,z,inner,cls='',st='')=>`<div class="pos ${cls}" style="transform:translate3d(${x}px,${y}px,${z}px);${st}">${inner}</div>`;
+const bunt='<div class="bunt">'+'🎊🎉🎈'.repeat(40)+'</div>';
+const PARTY={b:'repeating-linear-gradient(90deg,#f8bbd0 0 80px,#f48fb1 80px 160px)',f:'repeating-linear-gradient(90deg,#e1bee7 0 80px,#ce93d8 80px 160px)',l:'repeating-linear-gradient(90deg,#fff59d 0 80px,#ffee58 80px 160px)',r:'repeating-linear-gradient(90deg,#b3e5fc 0 80px,#81d4fa 80px 160px)',c:'#fce4ec',fc:'wood',
+ bh:bunt+'<div class="bn">Happy Birthday<br><b id="wn"></b></div>',fh:bunt+'<div class="bn" style="top:200px">🎈 Party Time 🎈</div>',lh:bunt+'<div class="door"></div>',rh:bunt+'<div class="win" style="left:250px"></div><div class="win" style="left:1000px"></div>'};
+const DISCO={b:'linear-gradient(#12002b,#3d0a6b)',f:'linear-gradient(#0d0221,#2a0845)',l:'linear-gradient(#0d0221,#2a0845)',r:'linear-gradient(#12002b,#3d0a6b)',c:'#0a0014',fc:'tiles',
+ bh:'<div class="neon">DANCE FLOOR</div>',fh:'<div class="neon">🎶 Party 🎶</div>',lh:'<div class="neon" style="font-size:80px">🕺 Bhojpuri Beats 💃</div>',rh:'<div class="neon" style="font-size:80px">🔥 Dhamaka 🔥</div>'};
+function room(w,T){
+  const wl=(tf,bg,h)=>`<div class="f wl" style="transform:${tf};background:${bg}">${h}</div>`;
+  w.innerHTML=wl(`translate3d(0,-280px,${-HALF}px)`,T.b,T.bh)+wl(`translate3d(0,-280px,${HALF}px) rotateY(180deg)`,T.f,T.fh)
+   +wl(`translate3d(${-HALF}px,-280px,0) rotateY(90deg)`,T.l,T.lh)+wl(`translate3d(${HALF}px,-280px,0) rotateY(-90deg)`,T.r,T.rh)
+   +`<div class="f fl ${T.fc}" style="transform:rotateX(90deg)"></div><div class="f fl" style="transform:translateY(${-WH}px) rotateX(90deg);background:${T.c}"></div>`;
+}
+let moved=false;
+function orbit(st,w){
+  let ry=0,rx=12;const P=Math.max(450,Math.min(900,innerWidth*.8));
+  st.style.perspective=P+'px';
+  const ap=()=>{w.style.setProperty('--ry',ry+'deg');w.style.setProperty('--rx',rx+'deg');
+    w.style.transform=`translateY(${Math.round(105*P/CD)}px) translateZ(${P-CD}px) rotateX(${-rx}deg) rotateY(${ry}deg)`};
+  ap();let d=null;
+  st.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,m:0}});
+  addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;d.x=e.clientX;d.y=e.clientY;d.m+=Math.abs(dx)+Math.abs(dy);ry+=dx*.4;rx=Math.max(0,Math.min(40,rx+dy*.2));ap()});
+  addEventListener('pointerup',()=>{if(d&&d.m>6){moved=true;setTimeout(()=>moved=false,60)}d=null});
+  addEventListener('keydown',e=>{if(!st.offsetParent)return;if(e.key=='ArrowLeft')ry-=8;else if(e.key=='ArrowRight')ry+=8;else return;ap()});
+}
+function buildParty(){
+  const w=$('w2');room(w,PARTY);let h='';
+  for(let i=0;i<18;i++){const c=COL[i%7];
+    h+=pos(Math.round(Math.random()*1300-650),-Math.round(230+Math.random()*200),Math.round(Math.random()*1300-650),
+      bb(70,150,`<div class="balloon" data-i="${i}" style="background:${c};border-bottom-color:${c};--d:${2+Math.random()*3}s"></div>`))}
+  w.insertAdjacentHTML('beforeend',h);
+  w.addEventListener('click',e=>{const b=e.target.closest('.balloon');if(!b||moved)return;
+    b.classList.add('pop');playSound(+b.dataset.i);setTimeout(()=>b.classList.remove('pop'),350)});
+  orbit($('st2'),w);
+}
+function bringCake(){
+  const w=$('w2');
+  w.insertAdjacentHTML('beforeend',pos(-780,0,80,`<div class="sh" style="width:320px;left:-160px"></div>`+bb(460,240,
+   `<div class="kw a hold">${kid(BOYS[0])}</div>
+    <div class="tr"><div class="cakeb"><span class="cardname" id="cn"></span><span id="ce">🎂</span></div><div class="deck"></div><i class="hnd" style="left:2px"></i><i class="hnd" style="right:2px"></i><i class="wh" style="left:22px"></i><i class="wh" style="right:22px"></i></div>
+    <div class="kw b hold">${kid(GIRLS[0])}</div>`),'walk mv'));
+  const g=w.lastElementChild;$('cn').textContent=NAME;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>g.style.transform='translate3d(0px,0px,80px)'));
+  setTimeout(()=>g.classList.remove('walk'),5600);
+}
+function startDance(){
+  show('p3');
+  document.documentElement.style.setProperty('--beat',(60/CONFIG.bpm)+'s');
+  const w=$('w3');room(w,DISCO);let h='';
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;
+    h+=pos(Math.round(330*Math.sin(a)),0,Math.round(190*Math.cos(a))-70,`<div class="sh"></div>`+
+      bb(110,207,`<div class="k m${(i*3)%4}" style="--dl:${-i*.11}s">${kid(i%2?GIRLS[i>>1]:BOYS[i>>1])}</div>`))}
+  ['#ff2d95','#00e5ff','#76ff03','#ffd600','#d500f9','#ff6d00'].forEach((c,i)=>{const a=i*Math.PI/3+.5;
+    h+=pos(Math.round(560*Math.sin(a)),-WH,Math.round(560*Math.cos(a)),bb(150,540,`<div class="beam" style="--c:${c};animation-delay:${-i*.4}s"></div>`,1))});
+  h+=pos(0,-480,0,bb(120,120,'<div class="dball">🪩</div>',1));
+  w.insertAdjacentHTML('beforeend',h);
+  orbit($('st3'),w);
+}
+let music,beat,dk,on=false;
+let pi=0,fails=0;
+const AU=new Audio();AU.preload='auto';          // ek hi audio element (phone par tap se unlock ho jata hai)
+function toast(t){const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display='none',7000)}
+function playTrack(){            // gaane ek ke baad ek; khatam hone par phir pehle se; Stop dabane tak chalta rahega
+  if(!on)return;
+  const n=CONFIG.playlist.length;
+  if(!n||fails>=n){toast('⚠️ Gaane ki files nahi mili ('+(CONFIG.playlist[0]||'music/')+' ...). Folder aur file ka naam check karo. Abhi built-in beat chal raha hai.');synthBeat();return}
+  const i=pi%n;
+  document.documentElement.style.setProperty('--beat',(60/(CONFIG.bpms[i]||CONFIG.bpm))+'s');
+  AU.onplaying=()=>{fails=0};
+  AU.onended=()=>{pi++;playTrack()};
+  AU.onerror=()=>{toast('⚠️ '+CONFIG.playlist[i]+' nahi mili. Agla gaana chala raha hu.');fails++;pi++;playTrack()};
+  AU.src=CONFIG.playlist[i];
+  const pr=AU.play();
+  if(pr)pr.catch(e=>{if(e.name==='NotAllowedError'){toast('👆 Browser ne gaana roka. Screen par ek baar tap karo.');addEventListener('pointerdown',()=>{if(on)AU.play().catch(()=>{})},{once:true})}});
+}
+function synthBeat(){
+  let s=0;const riff=[130,164,196,164,130,196,220,196];
+  beat=setInterval(()=>{const t=ctx().currentTime;tone(60,t,.25,'sine',.8,30);
+    if(s%2)tone(2000,t,.05,'square',.08);tone(riff[s%8]*2,t,.2,'sawtooth',.12);s++},30000/CONFIG.bpm)}
+$('musicBtn').onclick=()=>{
+  on=!on;const w=$('w3');
+  $('musicBtn').textContent=on?'⏸ Stop Music':'🎵 Play Music';
+  clearInterval(beat);clearTimeout(dk);
+  if(!on){w.classList.remove('dark','disco','dancing');document.body.classList.remove('on-disco');AU.onended=AU.onerror=null;AU.pause();return}
+  w.classList.add('dark');pi=0;fails=0;playTrack();   // gaana seedha tap par shuru (phone ke liye zaroori)                       // pehle normal light band
+  dk=setTimeout(()=>{if(!on)return;              // phir disco light + music + dance
+    w.classList.add('disco','dancing');document.body.classList.add('on-disco');
+    },900);
+};
+</script>
+</body></html>
